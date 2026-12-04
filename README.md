@@ -29,6 +29,12 @@ API 錯誤以 `code` 傳回固定字串代碼，例如除以零為 `CALC_003`；
 
 ## 測試
 
+### Postman
+
+匯入 `postman/Q1.postman_collection.json`，確認 Collection 變數 `baseUrl` 為後端網址，再依編號順序執行；也可使用 Collection Runner 一次執行。預設為 `http://localhost:18080`，使用標準啟動埠時改為 `http://localhost:8080`。集合會建立並刪除測試計算器。
+
+### 單元測試
+
 在 `Q1` 執行 `mvn -f backend/pom.xml test`。2026-12-05 使用 JDK 17 執行，26 項測試通過，無失敗或跳過。測試名稱以中文標示情境：
 
 - [x] **運算與精度**：加減乘除、正負數與零、負零顯示；循環小數依設定捨入，並驗證第六位及負數捨入。

@@ -1,0 +1,713 @@
+{
+  "info": {
+    "name": "Q1 計算器 API 測試",
+    "description": "請先啟動後端，檢查 baseUrl；依編號順序執行。此集合會建立示範資料。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:18080"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 建立計算器",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "zh-TW"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/calculators",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculators"
+          ]
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 狀態應為 200\", () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"calculatorId\", pm.response.json().data.id);",
+              "pm.test(\"初始值為零\", () => pm.expect(pm.response.json().data.value).to.eql(\"0\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 空歷史 Undo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "zh-TW"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/calculators/{{calculatorId}}/undo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculators",
+            "{{calculatorId}}",
+            "undo"
+          ]
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 狀態應為 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"錯誤碼應為 CALC_005\", () => pm.expect(pm.response.json().code).to.eql(\"CALC_005\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 加法：0 + 2.5",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "zh-TW"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/calculators/{{calculatorId}}/calculate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculators",
+            "{{calculatorId}}",
+            "calculate"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"operation\": \"ADD\", \"operand\": \"2.5\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 狀態應為 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"計算結果應為 2.5\", () => pm.expect(pm.response.json().data.value).to.eql(\"2.5\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 減法：2.5 - 3",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "zh-TW"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/calculators/{{calculatorId}}/calculate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculators",
+            "{{calculatorId}}",
+            "calculate"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"operation\": \"SUBTRACT\", \"operand\": \"3\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 狀態應為 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"計算結果應為 -0.5\", () => pm.expect(pm.response.json().data.value).to.eql(\"-0.5\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 乘法：-0.5 × 4",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "zh-TW"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/calculators/{{calculatorId}}/calculate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculators",
+            "{{calculatorId}}",
+            "calculate"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"operation\": \"MULTIPLY\", \"operand\": \"4\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 狀態應為 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"計算結果應為 -2\", () => pm.expect(pm.response.json().data.value).to.eql(\"-2\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 除法：-2 ÷ 3",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "zh-TW"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/calculators/{{calculatorId}}/calculate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculators",
+            "{{calculatorId}}",
+            "calculate"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"operation\": \"DIVIDE\", \"operand\": \"3\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 狀態應為 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"計算結果應為 -0.6666666667\", () => pm.expect(pm.response.json().data.value).to.eql(\"-0.6666666667\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 除以零",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "zh-TW"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/calculators/{{calculatorId}}/calculate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculators",
+            "{{calculatorId}}",
+            "calculate"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"operation\": \"DIVIDE\", \"operand\": \"0\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 狀態應為 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"錯誤碼應為 CALC_003\", () => pm.expect(pm.response.json().code).to.eql(\"CALC_003\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 確認失敗不改變結果",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "zh-TW"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/calculators/{{calculatorId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculators",
+            "{{calculatorId}}"
+          ]
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 狀態應為 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"計算結果應為 -0.6666666667\", () => pm.expect(pm.response.json().data.value).to.eql(\"-0.6666666667\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 復原除法",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "zh-TW"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/calculators/{{calculatorId}}/undo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculators",
+            "{{calculatorId}}",
+            "undo"
+          ]
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 狀態應為 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"計算結果應為 -2\", () => pm.expect(pm.response.json().data.value).to.eql(\"-2\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 重做除法",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "zh-TW"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/calculators/{{calculatorId}}/redo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculators",
+            "{{calculatorId}}",
+            "redo"
+          ]
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 狀態應為 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"計算結果應為 -0.6666666667\", () => pm.expect(pm.response.json().data.value).to.eql(\"-0.6666666667\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 清除",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "zh-TW"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/calculators/{{calculatorId}}/clear",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculators",
+            "{{calculatorId}}",
+            "clear"
+          ]
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 狀態應為 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"計算結果應為 0\", () => pm.expect(pm.response.json().data.value).to.eql(\"0\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 復原清除",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "zh-TW"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/calculators/{{calculatorId}}/undo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculators",
+            "{{calculatorId}}",
+            "undo"
+          ]
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 狀態應為 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"計算結果應為 -0.6666666667\", () => pm.expect(pm.response.json().data.value).to.eql(\"-0.6666666667\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Undo 後新運算",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "zh-TW"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/calculators/{{calculatorId}}/calculate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculators",
+            "{{calculatorId}}",
+            "calculate"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"operation\": \"ADD\", \"operand\": \"1\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 狀態應為 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"計算結果應為 0.3333333333\", () => pm.expect(pm.response.json().data.value).to.eql(\"0.3333333333\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 新運算後 Redo 為空",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "zh-TW"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/calculators/{{calculatorId}}/redo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculators",
+            "{{calculatorId}}",
+            "redo"
+          ]
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 狀態應為 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"錯誤碼應為 CALC_006\", () => pm.expect(pm.response.json().code).to.eql(\"CALC_006\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 無效數值",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "zh-TW"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/calculators/{{calculatorId}}/calculate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculators",
+            "{{calculatorId}}",
+            "calculate"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"operation\": \"ADD\", \"operand\": \"abc\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 狀態應為 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"錯誤碼應為 CALC_001\", () => pm.expect(pm.response.json().code).to.eql(\"CALC_001\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 刪除計算器",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "zh-TW"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/calculators/{{calculatorId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculators",
+            "{{calculatorId}}"
+          ]
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 狀態應為 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 已刪除的計算器",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "zh-TW"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/calculators/{{calculatorId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculators",
+            "{{calculatorId}}"
+          ]
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 狀態應為 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"錯誤碼應為 CALC_008\", () => pm.expect(pm.response.json().code).to.eql(\"CALC_008\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
