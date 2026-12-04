@@ -24,14 +24,23 @@ $env:Q1_FRONTEND_PORT = "15173"
 
 此例改開 http://localhost:15173；變數只影響目前視窗及其子程序。Docker 如需改連接埠，可在啟動前設定 `$env:Q1_DOCKER_PORT = "18090"`，再開啟對應連接埠。
 
-API 錯誤以 `code` 傳回固定字串代碼，例如除以零為 `CALC_003`；`error` 為顯示訊息。可用 `Accept-Language: zh-TW` 或 `en-US` 指定語言，未指定或不支援時預設繁體中文。詳細路由與參數見 Swagger `/swagger-ui/index.html`。
+## API 文件
+
+啟動後端後，可開啟 [Swagger 文件](http://localhost:8080/swagger-ui/index.html) 查看 API、參數及回應。若調整後端連接埠，網址中的 `8080` 也需同步修改。
+
+API 錯誤以 `code` 傳回固定字串代碼，例如除以零為 `CALC_003`；`error` 為顯示訊息。可用 `Accept-Language: zh-TW` 或 `en-US` 指定語言，未指定或不支援時預設繁體中文。
+
 前端錯誤提示跟隨瀏覽器語言設定，畫面其他文字目前以中文為主。
 
 ## 測試
 
 ### Postman
 
-匯入 `postman/Q1.postman_collection.json`，確認 Collection 變數 `baseUrl` 為後端網址，再依編號順序執行；也可使用 Collection Runner 一次執行。預設為 `http://localhost:18080`，使用標準啟動埠時改為 `http://localhost:8080`。集合會建立並刪除測試計算器。
+匯入 [Q1 Postman Collection](postman/Q1.postman_collection.json)，確認 Collection 變數 `baseUrl` 為後端網址，再依編號順序執行；也可使用 Collection Runner 一次執行。
+
+預設網址為 `http://localhost:18080`；使用標準啟動埠時改為 `http://localhost:8080`。集合會建立並刪除測試計算器。
+
+測試情境包含四則運算、正負數與小數、Undo／Redo、清除及復原，以及除以零、無效輸入與空歷史。
 
 ### 單元測試
 
