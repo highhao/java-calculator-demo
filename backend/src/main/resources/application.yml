@@ -1,0 +1,13 @@
+spring:
+  messages:
+    basename: i18n/messages
+    encoding: UTF-8
+    fallback-to-system-locale: false
+  application:
+    name: calculator
+server:
+  port: 8080
+calculator:
+  history-limit: 100
+  division-scale: 10
+  max-calculators: 1000
